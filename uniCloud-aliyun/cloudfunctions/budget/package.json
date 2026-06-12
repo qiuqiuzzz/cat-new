@@ -1,0 +1,10 @@
+{
+  "name": "budget",
+  "version": "1.0.0",
+  "description": "预算管理云函数",
+  "main": "index.js",
+  "dependencies": {
+    "cat-auth": "file:../common/cat-auth",
+    "content-security": "file:../common/content-security"
+  }
+}

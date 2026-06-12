@@ -1,0 +1,6 @@
+{
+  "name": "content-security",
+  "version": "1.0.0",
+  "description": "微信小程序内容安全检查公共模块",
+  "main": "index.js"
+}

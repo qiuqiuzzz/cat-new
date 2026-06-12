@@ -1,0 +1,993 @@
+<!-- Design System -->
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>喵记首页 - 喵语账本</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .cloud-shadow {
+            box-shadow: 0 10px 40px rgba(255, 154, 162, 0.15);
+        }
+        .paw-shadow {
+            box-shadow: 0 4px 20px rgba(255, 154, 162, 0.3);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffd9e2",
+                        "inverse-surface": "#30312e",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#f2e2ae",
+                        "secondary": "#695e35",
+                        "on-secondary-fixed-variant": "#504620",
+                        "on-primary-fixed-variant": "#782e37",
+                        "primary": "#96454d",
+                        "surface-variant": "#e4e2de",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e4e2de",
+                        "primary-container": "#ff9aa2",
+                        "on-primary-container": "#792f38",
+                        "tertiary": "#78555e",
+                        "outline-variant": "#d9c1c1",
+                        "on-tertiary-container": "#5e3e47",
+                        "surface": "#fbf9f5",
+                        "tertiary-container": "#d6abb6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5e3e47",
+                        "on-primary-fixed": "#3f020f",
+                        "surface-container-high": "#eae8e4",
+                        "tertiary-fixed-dim": "#e7bbc6",
+                        "primary-fixed-dim": "#ffb2b7",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#ffb2b7",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fbf9f5",
+                        "on-surface-variant": "#544243",
+                        "secondary-fixed-dim": "#d5c694",
+                        "outline": "#877273",
+                        "surface-tint": "#96454d",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#221b00",
+                        "background": "#fbf9f5",
+                        "on-background": "#1b1c1a",
+                        "surface-container": "#efeeea",
+                        "secondary-container": "#efdfab",
+                        "surface-dim": "#dbdad6",
+                        "surface-container-low": "#f5f3ef",
+                        "on-surface": "#1b1c1a",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffdadb",
+                        "on-tertiary-fixed": "#2d141c",
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-secondary-container": "#6d6239"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "sm": "12px",
+                        "base": "8px",
+                        "container-margin": "24px",
+                        "md": "24px",
+                        "lg": "32px",
+                        "xs": "4px",
+                        "xl": "48px",
+                        "gutter": "16px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Quicksand"],
+                        "label-sm": ["Quicksand"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Quicksand"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Quicksand"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { lineHeight: "26px", fontWeight: "500" }],
+                        "label-sm": ["12px", { lineHeight: "16px", fontWeight: "700" }],
+                        "display-lg": ["40px", { lineHeight: "48px", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-sm": ["20px", { lineHeight: "28px", fontWeight: "600" }],
+                        "label-md": ["14px", { lineHeight: "20px", letterSpacing: "0.01em", fontWeight: "600" }],
+                        "headline-lg": ["32px", { lineHeight: "40px", fontWeight: "700" }],
+                        "headline-md": ["24px", { lineHeight: "32px", fontWeight: "700" }],
+                        "body-md": ["16px", { lineHeight: "24px", fontWeight: "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 relative overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface shadow-sm shadow-primary/10 full-width top-0 z-40 sticky">
+<div class="flex justify-between items-center px-container-margin py-base w-full max-w-2xl mx-auto">
+<div class="flex items-center gap-sm">
+<img alt="Cute cat avatar with blushing cheeks" class="w-10 h-10 rounded-full object-cover border-2 border-primary-container" data-alt="A cute, highly detailed portrait of a cat with softly blushing cheeks, shot in soft, bright light to create a kawaii, welcoming mood. The image should feature a minimal background to highlight the cat's adorable features, perfectly suiting a modern, friendly light-mode aesthetic with warm, pastel color accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUkL7GruZz0iPE0I5jHtfDwvlW_3baRM7nxicqz5Je9Sdb-AgO-T3hRC9hQEkiRTdw8N2vc2DWrsNE3vVttZPzDzH4CYKeHltPIDQ733vpvoUy60FCt8LANvLUM_FFEL0sdRpmuxtt8EGA53UHS5xOVcOvZ4Qy5q-HGPKDQlMxFhYhEB2tQAokZH14ImoqMijq-VatmOFdXBXNEvVzsg5fAzUkWt_U62O79OG9Qs19px82TLRY7ubQa9NhC_5p8IHK4jWtEFMfLXgS">
+<h1 class="font-display-lg text-display-lg text-primary dark:text-primary-fixed-dim text-2xl">喵语账本</h1>
+</div>
+<button class="hover:scale-105 transition-transform text-primary dark:text-inverse-primary p-2">
+<span class="material-symbols-outlined text-2xl">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-container-margin py-md max-w-2xl mx-auto space-y-lg">
+<!-- Summary Card -->
+<section class="rounded-xl bg-gradient-to-br from-primary-container/40 to-secondary-container/40 p-md cloud-shadow relative overflow-hidden border border-outline-variant/30">
+<!-- Decorative Cloud/Cat Motif Elements -->
+<div class="absolute top-0 right-0 w-24 h-24 bg-white/30 rounded-full blur-xl -translate-y-1/2 translate-x-1/4"></div>
+<div class="absolute bottom-0 left-0 w-32 h-32 bg-primary-fixed-dim/20 rounded-full blur-2xl translate-y-1/3 -translate-x-1/4"></div>
+<div class="relative z-10">
+<div class="text-center mb-md">
+<p class="font-label-md text-label-md text-on-surface-variant mb-xs">本月结余</p>
+<h2 class="font-display-lg text-display-lg text-on-background">¥ 3,240.50</h2>
+</div>
+<div class="flex justify-between items-center bg-surface/60 backdrop-blur-sm rounded-lg p-sm">
+<div class="flex-1 text-center border-r border-outline-variant/30">
+<p class="font-label-sm text-label-sm text-on-surface-variant">收入</p>
+<p class="font-headline-sm text-headline-sm text-tertiary">¥ 8,500.00</p>
+</div>
+<div class="flex-1 text-center">
+<p class="font-label-sm text-label-sm text-on-surface-variant">支出</p>
+<p class="font-headline-sm text-headline-sm text-primary">¥ 5,259.50</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Budget Area -->
+<section class="bg-surface-container-lowest rounded-xl p-md cloud-shadow border border-surface-container-high">
+<div class="flex justify-between items-center mb-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface">猫粮预算</h3>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container py-1 px-3 rounded-full">剩余 20%</span>
+</div>
+<!-- Paw Print Progress Bar (Yarn Trail Concept) -->
+<div class="relative h-4 bg-surface-container rounded-full overflow-hidden mb-xs">
+<div class="absolute top-0 left-0 h-full bg-gradient-to-r from-primary-container to-primary rounded-full transition-all duration-500 ease-out" style="width: 80%;"></div>
+</div>
+<div class="flex justify-between text-label-sm text-on-surface-variant mt-xs">
+<span class="">已用 ¥800</span>
+<span class="">总计 ¥1000</span>
+</div>
+</section>
+<!-- Search Bar -->
+<section class="relative">
+<div class="absolute -top-3 right-6 flex gap-8 z-0">
+<!-- Cat Ears -->
+<div class="w-4 h-4 bg-surface-container-highest rotate-45 transform origin-bottom-left rounded-sm border-t border-l border-outline-variant/50"></div>
+<div class="w-4 h-4 bg-surface-container-highest rotate-45 transform origin-bottom-right rounded-sm border-t border-r border-outline-variant/50"></div>
+</div>
+<div class="relative z-10 flex items-center bg-surface-container-lowest rounded-full px-4 py-3 border border-outline-variant/50 focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/20 transition-all">
+<span class="material-symbols-outlined text-on-surface-variant mr-2">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md text-on-background placeholder-on-surface-variant/70 caret-primary" placeholder="搜索账单、备注..." type="text">
+</div>
+</section>
+<!-- Transaction List -->
+<section>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm px-2">今天</h3>
+<div class="space-y-sm">
+<!-- Transaction Item -->
+<div class="bg-surface-container-lowest rounded-xl p-sm flex items-center gap-sm cloud-shadow border border-surface-container transition-transform hover:scale-[1.02]">
+<div class="w-12 h-12 rounded-full bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">restaurant</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-base">吃饭 - 猫罐头</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">渴望六种鱼 12罐</p>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary text-lg">-240.00</span>
+</div>
+</div>
+<!-- Transaction Item -->
+<div class="bg-surface-container-lowest rounded-xl p-sm flex items-center gap-sm cloud-shadow border border-surface-container transition-transform hover:scale-[1.02]">
+<div class="w-12 h-12 rounded-full bg-secondary-container/50 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">commute</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-base">交通 - 滴滴专车</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">带主子去体检</p>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary text-lg">-65.50</span>
+</div>
+</div>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm mt-md px-2">昨天</h3>
+<div class="space-y-sm">
+<!-- Transaction Item -->
+<div class="bg-surface-container-lowest rounded-xl p-sm flex items-center gap-sm cloud-shadow border border-surface-container transition-transform hover:scale-[1.02]">
+<div class="w-12 h-12 rounded-full bg-tertiary-container/40 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">pets</span>
+</div>
+<div class="flex-1">
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-base">猫砂</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">N1 绿茶味 2包</p>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary text-lg">-128.00</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB (Floating Action Button) -->
+<button class="fixed bottom-24 right-6 w-16 h-16 rounded-full bg-gradient-to-br from-primary-container to-primary paw-shadow flex items-center justify-center text-on-primary hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">pets</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="bg-surface-container-low dark:bg-surface-container-highest fixed bottom-0 w-full rounded-t-xl z-40 border-t-2 border-outline-variant dark:border-outline shadow-[0_-4px_20px_rgba(255,154,162,0.15)] md:hidden">
+<div class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-4 pt-2 max-w-2xl mx-auto left-1/2 -translate-x-1/2">
+<!-- Active Tab -->
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-lg px-4 py-1 -translate-y-2 transition-all duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md mt-1">首页</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md mt-1">猫助</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined">equalizer</span>
+<span class="font-label-md text-label-md mt-1">统计</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-lg transition-colors cursor-pointer">
+<span class="material-symbols-outlined">pets</span>
+<span class="font-label-md text-label-md mt-1">猫窝</span>
+</div>
+</div>
+</nav>
+<!-- Overlay for Modal (Hidden by default, shown for demonstration if needed) -->
+<!-- <div class="fixed inset-0 bg-on-background/40 backdrop-blur-sm z-50 hidden"></div> -->
+
+
+</body></html>
+
+<!-- 喵记首页 -->
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>账本统计 - 喵语账本</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffd9e2",
+                        "inverse-surface": "#30312e",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#f2e2ae",
+                        "secondary": "#695e35",
+                        "on-secondary-fixed-variant": "#504620",
+                        "on-primary-fixed-variant": "#782e37",
+                        "primary": "#96454d",
+                        "surface-variant": "#e4e2de",
+                        "on-secondary": "#ffffff",
+                        "surface-container-highest": "#e4e2de",
+                        "primary-container": "#ff9aa2",
+                        "on-primary-container": "#792f38",
+                        "tertiary": "#78555e",
+                        "outline-variant": "#d9c1c1",
+                        "on-tertiary-container": "#5e3e47",
+                        "surface": "#fbf9f5",
+                        "tertiary-container": "#d6abb6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#5e3e47",
+                        "on-primary-fixed": "#3f020f",
+                        "surface-container-high": "#eae8e4",
+                        "tertiary-fixed-dim": "#e7bbc6",
+                        "primary-fixed-dim": "#ffb2b7",
+                        "on-tertiary": "#ffffff",
+                        "inverse-primary": "#ffb2b7",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fbf9f5",
+                        "on-surface-variant": "#544243",
+                        "secondary-fixed-dim": "#d5c694",
+                        "outline": "#877273",
+                        "surface-tint": "#96454d",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#221b00",
+                        "background": "#fbf9f5",
+                        "on-background": "#1b1c1a",
+                        "surface-container": "#efeeea",
+                        "secondary-container": "#efdfab",
+                        "surface-dim": "#dbdad6",
+                        "surface-container-low": "#f5f3ef",
+                        "on-surface": "#1b1c1a",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#ffdadb",
+                        "on-tertiary-fixed": "#2d141c",
+                        "inverse-on-surface": "#f2f0ed",
+                        "on-secondary-container": "#6d6239"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "base": "8px",
+                        "container-margin": "24px",
+                        "md": "24px",
+                        "lg": "32px",
+                        "xs": "4px",
+                        "xl": "48px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Quicksand"],
+                        "label-sm": ["Quicksand"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Quicksand"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Quicksand"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "display-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: theme('colors.background');
+            color: theme('colors.on-background');
+        }
+        
+        .bubbly-button {
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .bubbly-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(255, 154, 162, 0.3);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 2px solid theme('colors.surface-variant');
+        }
+
+        .yarn-trail-container {
+            position: relative;
+            height: 12px;
+            background-color: theme('colors.surface-variant');
+            border-radius: theme('borderRadius.full');
+            overflow: visible;
+        }
+
+        .yarn-trail-fill {
+            height: 100%;
+            background: linear-gradient(90deg, theme('colors.primary-container'), theme('colors.primary'));
+            border-radius: theme('borderRadius.full');
+            position: relative;
+        }
+
+        .yarn-ball {
+            position: absolute;
+            right: -8px;
+            top: -4px;
+            width: 20px;
+            height: 20px;
+            background-color: theme('colors.primary');
+            border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="pb-32 pt-20 flex flex-col md:flex-row min-h-screen">
+<!-- TopAppBar (Web & Mobile) -->
+<header class="bg-surface dark:bg-inverse-surface text-primary dark:text-inverse-primary full-width top-0 shadow-sm shadow-primary/10 flex justify-between items-center px-container-margin py-base w-full fixed z-50">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="Cute cat avatar with blushing cheeks" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGe-yNFqsh8P7VHJFHVFx6tOL0cC5Ix8RbD0N7pb7fo1hAoS_4Ld0B7NsXcFsDye5Om1Fnck34rM2ZvS3lPFP4ZjB4aoHwwIRD1vGaJXanyOvQjRJIy84EomsrJx82vUlQwtHF3rdRpOFfsKZIFmZc4iuxIYBe3RZQnK0NeAEJ5cQF3u-BbLmimgqyouM2XVaeYPkg_5DbBT4XxDxk5yjI04-O086s7g0Ex-aOQi7ypcfv7SGdqrSRIljoEey4NG1Th8e0UZb5ViyW"/>
+</div>
+<h1 class="font-headline-md text-headline-md font-display-lg text-display-lg text-primary dark:text-primary-fixed-dim font-bold tracking-tight">喵语账本</h1>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:scale-105 transition-transform bg-surface-container hover:bg-surface-container-high text-on-surface-variant">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</button>
+</header>
+<!-- SideNav (Web Only) -->
+<nav class="hidden md:flex bg-surface dark:bg-inverse-surface text-tertiary dark:text-tertiary-fixed-dim h-full w-80 rounded-r-xl shadow-xl flex-col py-lg fixed left-0 top-20 z-40">
+<div class="px-container-margin mb-8 flex items-center gap-4">
+<img alt="Fluffy white cat profile" class="w-14 h-14 rounded-full border-2 border-tertiary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTtlKRX_9iosazxDDVQKZOuy5MRb5FPP1TcEKMwVALuwBw9g864J7MkbGIlBu0CkVZkw-m3sQp1KeSb8SGx-1LgygQ7cJXZ1Imzn38aa8wht4fhSCl-dr6aBiuVXiU6H1ph8arD1BVGSyWr_TT4RnrLTmU5zTfbBj5N50xUzPBex31y5Fknsb5bU3b1vfDuTm1J04YoAs__jiRJmRNdH67l-kNzg8qBIgjQmGIiA1_rzuSd8nzCMKmmrK8YmYH9xDIr_SC2lkw9QgF"/>
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">碎银小管家</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">LV.5 招财猫</p>
+<p class="font-label-sm text-label-sm text-outline">今日已记 3 笔</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 px-2 font-body-lg text-body-lg">
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high rounded-full flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span> 猫爪账本
+            </a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high rounded-full flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">favorite</span> 心愿单
+            </a>
+<a class="bg-tertiary-container text-on-tertiary-container rounded-full mx-2 px-4 py-3 flex items-center gap-3 shadow-sm hover:scale-105 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">workspace_premium</span> 统计
+            </a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high rounded-full flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span> 系统设置
+            </a>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-80 px-container-margin py-md max-w-7xl mx-auto w-full">
+<!-- Header & Date Picker -->
+<div class="flex flex-col items-center mb-lg space-y-4">
+<div class="flex items-center justify-between w-full max-w-sm bg-surface-container-high rounded-full p-2 shadow-sm border-2 border-surface-variant">
+<button class="p-2 rounded-full hover:bg-surface-container-highest transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex flex-col items-center">
+<span class="font-headline-sm text-headline-sm text-primary">2023年 10月</span>
+<span class="material-symbols-outlined text-primary-container text-xl mt-1 animate-bounce">pets</span>
+</div>
+<button class="p-2 rounded-full hover:bg-surface-container-highest transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<!-- Summary Pills -->
+<div class="flex gap-4">
+<div class="bg-surface-container-lowest px-6 py-2 rounded-full border-2 border-secondary-container shadow-[0_4px_15px_rgba(255,154,162,0.1)]">
+<span class="font-label-md text-label-md text-on-surface-variant mr-2">总支出</span>
+<span class="font-headline-md text-headline-md text-primary">¥ 3,240.50</span>
+</div>
+<div class="bg-surface-container-lowest px-6 py-2 rounded-full border-2 border-tertiary-container shadow-[0_4px_15px_rgba(255,154,162,0.1)]">
+<span class="font-label-md text-label-md text-on-surface-variant mr-2">总收入</span>
+<span class="font-headline-md text-headline-md text-tertiary">¥ 8,500.00</span>
+</div>
+</div>
+</div>
+<!-- Dashboard Grid (Bento Style) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-container-margin">
+<!-- Calendar View (Span 12 on mobile, 8 on lg) -->
+<section class="lg:col-span-12 glass-card rounded-xl p-md shadow-[0_8px_30px_rgba(255,154,162,0.1)] relative overflow-hidden">
+<!-- Decorative Cat Ear -->
+<div class="absolute -top-4 -right-4 w-16 h-16 bg-primary-container rounded-full opacity-50 blur-xl"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_month</span> 收支日历
+                </h3>
+<div class="grid grid-cols-7 gap-2 text-center mb-2">
+<div class="font-label-md text-label-md text-on-surface-variant">日</div>
+<div class="font-label-md text-label-md text-on-surface-variant">一</div>
+<div class="font-label-md text-label-md text-on-surface-variant">二</div>
+<div class="font-label-md text-label-md text-on-surface-variant">三</div>
+<div class="font-label-md text-label-md text-on-surface-variant">四</div>
+<div class="font-label-md text-label-md text-on-surface-variant">五</div>
+<div class="font-label-md text-label-md text-on-surface-variant">六</div>
+</div>
+<!-- Simple Calendar Grid representation -->
+<div class="grid grid-cols-7 gap-2">
+<!-- Empty slots for alignment -->
+<div class="aspect-square rounded-lg bg-surface-container-low opacity-50"></div>
+<div class="aspect-square rounded-lg bg-surface-container-low opacity-50"></div>
+<!-- Days -->
+<div class="aspect-square rounded-lg bg-surface-container-lowest border-2 border-surface-variant flex flex-col items-center justify-center relative hover:border-primary-container transition-colors cursor-pointer group">
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">1</span>
+<div class="flex gap-1 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+</div>
+</div>
+<div class="aspect-square rounded-lg bg-surface-container-lowest border-2 border-surface-variant flex flex-col items-center justify-center relative hover:border-primary-container transition-colors cursor-pointer group">
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">2</span>
+<div class="flex gap-1 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div>
+</div>
+</div>
+<div class="aspect-square rounded-lg bg-surface-container-lowest border-2 border-surface-variant flex flex-col items-center justify-center relative hover:border-primary-container transition-colors cursor-pointer group bg-primary-container/20 border-primary-container">
+<span class="font-body-md text-body-md text-primary font-bold">3</span>
+<div class="flex gap-1 mt-1">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-tertiary"></div>
+</div>
+</div>
+<!-- Repeat for illustration... -->
+<div class="aspect-square rounded-lg bg-surface-container-lowest border-2 border-surface-variant flex flex-col items-center justify-center relative hover:border-primary-container transition-colors cursor-pointer group">
+<span class="font-body-md text-body-md text-on-surface">4</span>
+</div>
+<div class="aspect-square rounded-lg bg-surface-container-lowest border-2 border-surface-variant flex flex-col items-center justify-center relative hover:border-primary-container transition-colors cursor-pointer group">
+<span class="font-body-md text-body-md text-on-surface">5</span>
+</div>
+</div>
+</section>
+<!-- Charts Row -->
+<section class="lg:col-span-6 glass-card rounded-xl p-md shadow-[0_8px_30px_rgba(255,154,162,0.1)] relative">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">pie_chart</span> 支出分布
+                </h3>
+<div class="aspect-video bg-surface-container-low rounded-lg border border-surface-variant flex items-center justify-center">
+<span class="text-on-surface-variant opacity-50 font-body-md">饼图占位区域</span>
+</div>
+</section>
+<section class="lg:col-span-6 glass-card rounded-xl p-md shadow-[0_8px_30px_rgba(255,154,162,0.1)] relative">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">bar_chart</span> 收支对比
+                </h3>
+<div class="aspect-video bg-surface-container-low rounded-lg border border-surface-variant flex items-center justify-center">
+<span class="text-on-surface-variant opacity-50 font-body-md">柱状图占位区域</span>
+</div>
+</section>
+<!-- Category Ranking -->
+<section class="lg:col-span-12 glass-card rounded-xl p-md shadow-[0_8px_30px_rgba(255,154,162,0.1)]">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">format_list_numbered</span> 分类排行榜
+                </h3>
+<div class="space-y-6">
+<!-- Rank Item 1 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-2">
+<span class="bg-primary-container text-on-primary-container w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shadow-sm">1</span>
+<span class="font-body-lg text-body-lg text-on-surface">餐饮美食</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">¥ 1,250.00</span>
+</div>
+<div class="yarn-trail-container w-full">
+<div class="yarn-trail-fill" style="width: 75%;">
+<div class="yarn-ball flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-primary">pets</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Rank Item 2 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-2">
+<span class="bg-secondary-container text-on-secondary-container w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shadow-sm">2</span>
+<span class="font-body-lg text-body-lg text-on-surface">购物消费</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">¥ 860.00</span>
+</div>
+<div class="yarn-trail-container w-full">
+<div class="yarn-trail-fill bg-secondary" style="width: 45%; background: linear-gradient(90deg, theme('colors.secondary-container'), theme('colors.secondary'));">
+<div class="yarn-ball bg-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-secondary">pets</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Rank Item 3 -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<div class="flex items-center gap-2">
+<span class="bg-tertiary-container text-on-tertiary-container w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm shadow-sm">3</span>
+<span class="font-body-lg text-body-lg text-on-surface">交通出行</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface">¥ 320.50</span>
+</div>
+<div class="yarn-trail-container w-full">
+<div class="yarn-trail-fill bg-tertiary" style="width: 20%; background: linear-gradient(90deg, theme('colors.tertiary-container'), theme('colors.tertiary'));">
+<div class="yarn-ball bg-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-on-tertiary">pets</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container-low dark:bg-surface-container-highest text-primary dark:text-primary-fixed-dim font-label-md text-label-md font-headline-sm text-headline-sm text-primary fixed bottom-0 w-full rounded-t-xl z-50 shadow-[0_-4px_20px_rgba(255,154,162,0.15)] fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-4 pt-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="text-xs">首页</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">smart_toy</span>
+<span class="text-xs">猫助</span>
+</a>
+<!-- Active Tab -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-lg px-4 py-1 -translate-y-2 transition-all duration-300 scale-110 shadow-md" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">equalizer</span>
+<span class="text-xs font-bold">统计</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined mb-1">pets</span>
+<span class="text-xs">猫窝</span>
+</a>
+</nav>
+</body></html>
+
+<!-- 账本统计 -->
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>喵星小屋 - 喵语账本</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Quicksand:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "tertiary-fixed": "#ffd9e2",
+                "inverse-surface": "#30312e",
+                "on-error-container": "#93000a",
+                "on-error": "#ffffff",
+                "secondary-fixed": "#f2e2ae",
+                "secondary": "#695e35",
+                "on-secondary-fixed-variant": "#504620",
+                "on-primary-fixed-variant": "#782e37",
+                "primary": "#96454d",
+                "surface-variant": "#e4e2de",
+                "on-secondary": "#ffffff",
+                "surface-container-highest": "#e4e2de",
+                "primary-container": "#ff9aa2",
+                "on-primary-container": "#792f38",
+                "tertiary": "#78555e",
+                "outline-variant": "#d9c1c1",
+                "on-tertiary-container": "#5e3e47",
+                "surface": "#fbf9f5",
+                "tertiary-container": "#d6abb6",
+                "surface-container-lowest": "#ffffff",
+                "on-tertiary-fixed-variant": "#5e3e47",
+                "on-primary-fixed": "#3f020f",
+                "surface-container-high": "#eae8e4",
+                "tertiary-fixed-dim": "#e7bbc6",
+                "primary-fixed-dim": "#ffb2b7",
+                "on-tertiary": "#ffffff",
+                "inverse-primary": "#ffb2b7",
+                "on-primary": "#ffffff",
+                "surface-bright": "#fbf9f5",
+                "on-surface-variant": "#544243",
+                "secondary-fixed-dim": "#d5c694",
+                "outline": "#877273",
+                "surface-tint": "#96454d",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed": "#221b00",
+                "background": "#fbf9f5",
+                "on-background": "#1b1c1a",
+                "surface-container": "#efeeea",
+                "secondary-container": "#efdfab",
+                "surface-dim": "#dbdad6",
+                "surface-container-low": "#f5f3ef",
+                "on-surface": "#1b1c1a",
+                "error": "#ba1a1a",
+                "primary-fixed": "#ffdadb",
+                "on-tertiary-fixed": "#2d141c",
+                "inverse-on-surface": "#f2f0ed",
+                "on-secondary-container": "#6d6239"
+        },
+        "borderRadius": {
+                "DEFAULT": "1rem",
+                "lg": "2rem",
+                "xl": "3rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "sm": "12px",
+                "base": "8px",
+                "container-margin": "24px",
+                "md": "24px",
+                "lg": "32px",
+                "xs": "4px",
+                "xl": "48px",
+                "gutter": "16px"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Quicksand"
+                ],
+                "label-sm": [
+                        "Quicksand"
+                ],
+                "display-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-sm": [
+                        "Plus Jakarta Sans"
+                ],
+                "label-md": [
+                        "Quicksand"
+                ],
+                "headline-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "headline-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "body-md": [
+                        "Quicksand"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "26px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "display-lg": [
+                        "40px",
+                        {
+                                "lineHeight": "48px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "headline-sm": [
+                        "20px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "500"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+  body {
+    /* Yarn ball pattern background */
+    background-image: radial-gradient(circle at 10px 10px, rgba(255, 154, 162, 0.05) 2px, transparent 0),
+                      radial-gradient(circle at 30px 30px, rgba(255, 154, 162, 0.05) 2px, transparent 0);
+    background-size: 40px 40px;
+    background-color: #fbf9f5;
+  }
+  .card-shadow {
+    box-shadow: 0 8px 32px rgba(255, 154, 162, 0.15);
+  }
+  .glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+  }
+  .bubbly-button {
+    background: linear-gradient(135deg, #ffd9e2 0%, #ff9aa2 100%);
+    box-shadow: 0 4px 15px rgba(255, 154, 162, 0.3);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .bubbly-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(255, 154, 162, 0.4);
+  }
+  
+  /* Cat ears decoration */
+  .cat-ear-tab {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    width: 30px;
+    height: 30px;
+    background-color: #ffb2b7;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    border-radius: 5px 5px 0 0;
+    z-index: 10;
+  }
+  .cat-ear-tab::before {
+    content: '';
+    position: absolute;
+    top: 5px;
+    left: 7px;
+    width: 16px;
+    height: 20px;
+    background-color: #ffd9e2;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-inverse-surface shadow-sm shadow-primary/10 full-width top-0 flex justify-between items-center px-container-margin py-base w-full sticky z-40">
+<div class="flex items-center gap-sm hover:scale-105 transition-transform cursor-pointer">
+<img alt="Cute cat avatar with blushing cheeks" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" data-alt="A macro shot of a charming, blushing cat face in a light, soft-focus setting. The lighting is diffused and airy, enhancing the cute, nurturing mood of the soft-minimalist kawaii aesthetic. The colors are warm with delicate pastel pinks and creamy whites dominating the scene. The image feels friendly, welcoming, and deeply comforting, perfectly suited for a pet-themed financial app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyy5MTCiJji-FS29jndlokn3DbytgWFwBzJfTohQ0xyh040NEOFAWkabuLNQlvzkMNuUc_XJYY0LmWpNTA69M5eJbBrWElz1qMo3Snn_1SiD_EjkPeFBgucYWaUv92E82vNtuh61UnVW3w3qbEEzQWnDgS37x_46lKGzuAuKimc6eCVf0gt6X6cB3R-RfCh7rATP0qLqOEDtYGsUSB15K0nAsA-ncWrrAaVJj0V_7f7k9yeI3g5PqZPeYquUc_lNz0u3Jip2-y9bNf"/>
+</div>
+<h1 class="font-headline-md text-headline-md text-primary font-bold tracking-tight">喵语账本</h1>
+<button class="hover:scale-105 transition-transform text-primary dark:text-inverse-primary w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high active:scale-95 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="max-w-4xl mx-auto px-container-margin pt-lg pb-xl space-y-lg relative">
+<!-- Profile Section (Bento Grid Item 1) -->
+<section class="glass-card rounded-xl p-md card-shadow flex flex-col md:flex-row items-center gap-container-margin relative overflow-hidden">
+<!-- Decorative element -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary-container/20 rounded-full blur-2xl"></div>
+<div class="relative group">
+<div class="w-24 h-24 rounded-full overflow-hidden border-4 border-surface shadow-lg z-10 relative">
+<img alt="Round cat avatar" class="w-full h-full object-cover" data-alt="A close-up portrait of an extremely round, fluffy kitten looking directly at the camera. The background is a soft, dreamy blur of pale pinks and soft yellows. The lighting is bright and cheerful, creating a warm, inviting atmosphere. The overall style is whimsical and highly polished, embodying a 'soft-minimalist kawaii' identity with gentle, pillowy textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfcWtqqVE1NJjZSmwfzIKoI2y45CWoDvh6VqsdF1em9uFqOOLJGP4YccuD54hnZcibW0CXKr0uM4feAS2HyxvALEks-tjZx8VANomaXG-JvgFS_q0Ci2RZMVr_zVdK8nhHPNFUJeuGb2mgk41-OHrVAmn6AHZnjtiMSejzOddvioXqPq105umwvzLDrClY3Txi_ZwHDX5OLiZgTywHobCMw9rfjJViYTWrwUspxMYvbafXxi2EyxMkebaNDc1kOtQvEtwG7yfdraMF"/>
+</div>
+<!-- Badge -->
+<div class="absolute -bottom-3 left-1/2 transform -translate-x-1/2 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-3 py-1 rounded-full whitespace-nowrap shadow-md border-2 border-surface flex items-center gap-1 z-20">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+          LV.5 招财猫
+        </div>
+</div>
+<div class="text-center md:text-left space-y-xs flex-1 z-10">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">碎银小管家</h2>
+<p class="font-body-md text-body-md text-on-surface-variant flex items-center justify-center md:justify-start gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+          已在喵星小屋记账 365 天
+        </p>
+</div>
+<button class="bubbly-button font-label-md text-label-md text-on-primary-container px-6 py-3 rounded-full flex items-center gap-2 z-10">
+        编辑资料 <span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</section>
+<!-- Settings Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter relative">
+<!-- Decorative background blur -->
+<div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-3/4 h-3/4 bg-tertiary-container/20 rounded-full blur-3xl -z-10"></div>
+<!-- Setting Item 1 -->
+<button class="bg-surface-container-lowest rounded-xl p-md card-shadow flex items-center gap-md hover:-translate-y-1 transition-transform duration-300 group relative border-2 border-transparent hover:border-primary-fixed-dim/30">
+<div class="cat-ear-tab opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="w-12 h-12 rounded-full bg-primary-container/30 text-primary flex items-center justify-center group-hover:bg-primary-container transition-colors">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">category</span>
+</div>
+<div class="text-left flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">分类管理</h3>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-80 mt-1">自定义你的专属记账标签</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-primary group-hover:translate-x-1 transition-all">chevron_right</span>
+</button>
+<!-- Setting Item 2 -->
+<button class="bg-surface-container-lowest rounded-xl p-md card-shadow flex items-center gap-md hover:-translate-y-1 transition-transform duration-300 group relative border-2 border-transparent hover:border-secondary-fixed-dim/30">
+<div class="cat-ear-tab opacity-0 group-hover:opacity-100 transition-opacity bg-secondary-fixed-dim"><div class="before:bg-secondary-container"></div></div>
+<div class="w-12 h-12 rounded-full bg-secondary-container/30 text-secondary flex items-center justify-center group-hover:bg-secondary-container transition-colors">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+</div>
+<div class="text-left flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-secondary transition-colors">多账本切换</h3>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-80 mt-1">旅游、日常、宠物分开记</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-secondary group-hover:translate-x-1 transition-all">chevron_right</span>
+</button>
+<!-- Setting Item 3 -->
+<button class="bg-surface-container-lowest rounded-xl p-md card-shadow flex items-center gap-md hover:-translate-y-1 transition-transform duration-300 group relative border-2 border-transparent hover:border-tertiary-fixed-dim/30">
+<div class="cat-ear-tab opacity-0 group-hover:opacity-100 transition-opacity bg-tertiary-fixed-dim"><div class="before:bg-tertiary-container"></div></div>
+<div class="w-12 h-12 rounded-full bg-tertiary-container/30 text-tertiary flex items-center justify-center group-hover:bg-tertiary-container transition-colors">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">update</span>
+</div>
+<div class="text-left flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-tertiary transition-colors">周期记账</h3>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-80 mt-1">房租、订阅自动扣款记录</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-tertiary group-hover:translate-x-1 transition-all">chevron_right</span>
+</button>
+<!-- Setting Item 4 -->
+<button class="bg-surface-container-lowest rounded-xl p-md card-shadow flex items-center gap-md hover:-translate-y-1 transition-transform duration-300 group relative border-2 border-transparent hover:border-outline-variant">
+<div class="cat-ear-tab opacity-0 group-hover:opacity-100 transition-opacity bg-surface-variant"><div class="before:bg-surface-container-high"></div></div>
+<div class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center group-hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">cloud_sync</span>
+</div>
+<div class="text-left flex-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-on-surface transition-colors">备份与恢复</h3>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-80 mt-1">保护你的每一笔账单数据</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant group-hover:text-on-surface group-hover:translate-x-1 transition-all">chevron_right</span>
+</button>
+</section>
+<!-- About Card (Bento Grid Footer) -->
+<section class="mt-lg">
+<div class="bg-primary-container/10 rounded-lg p-md border border-primary-container/30 flex flex-col items-center justify-center text-center space-y-sm relative overflow-hidden">
+<!-- Background paw print -->
+<span class="material-symbols-outlined absolute -right-4 -top-4 text-7xl text-primary-container/20 rotate-12 select-none" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="material-symbols-outlined absolute -left-2 -bottom-2 text-5xl text-primary-container/20 -rotate-12 select-none" style="font-variation-settings: 'FILL' 1;">pets</span>
+<div class="w-16 h-16 mb-2">
+<svg class="w-full h-full text-primary-container drop-shadow-md animate-bounce" style="animation-duration: 3s;" viewbox="0 0 100 100">
+<path d="M50,85 C25,85 15,65 15,45 C15,25 30,10 50,10 C70,10 85,25 85,45 C85,65 75,85 50,85 Z M30,35 C27,35 25,37 25,40 C25,43 27,45 30,45 C33,45 35,43 35,40 C35,37 33,35 30,35 Z M70,35 C67,35 65,37 65,40 C65,43 67,45 70,45 C73,45 75,43 75,40 C75,37 73,35 70,35 Z M50,65 C45,65 40,60 40,55 C40,50 45,45 50,45 C55,45 60,50 60,55 C60,60 55,65 50,65 Z" fill="currentColor"></path>
+</svg>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-primary">关于喵语账本</h3>
+<p class="font-body-md text-body-md text-on-surface-variant italic">“让每一分钱都带上猫咪的温度”</p>
+<p class="font-label-sm text-label-sm text-outline mt-2">版本 v2.4.1 (Purrfect Edition)</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Semantic Match: 喵星小屋 -> 猫窝) -->
+<nav class="md:hidden bg-surface-container-low dark:bg-surface-container-highest fixed bottom-0 w-full rounded-t-xl z-50 border-t-2 border-outline-variant dark:border-outline shadow-[0_-4px_20px_rgba(255,154,162,0.15)] fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-4 pt-2">
+<!-- Item 1: Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-110 transition-transform mb-1">home</span>
+<span class="font-label-md text-label-md">首页</span>
+</a>
+<!-- Item 2: Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-110 transition-transform mb-1">smart_toy</span>
+<span class="font-label-md text-label-md">猫助</span>
+</a>
+<!-- Item 3: Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:bg-secondary-container/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-[24px] group-hover:scale-110 transition-transform mb-1">equalizer</span>
+<span class="font-label-md text-label-md">统计</span>
+</a>
+<!-- Item 4: Active (猫窝 matches the setting/profile intent of "喵星小屋") -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-lg px-4 py-1 -translate-y-2 transition-all duration-300 shadow-md" href="#">
+<span class="material-symbols-outlined text-[24px] scale-110 transition-all duration-300 ease-out mb-1" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-label-md text-label-md font-bold">猫窝</span>
+</a>
+</nav>
+</body></html>

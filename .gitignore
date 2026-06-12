@@ -1,0 +1,8 @@
+node_modules/
+unpackage/
+.hbuilderx/
+.DS_Store
+uniCloud-aliyun/cloudfunctions/voiceRecognition/config.js
+uniCloud-aliyun/cloudfunctions/assistantChat/config.js
+uniCloud-aliyun/cloudfunctions/userAuth/config.js
+.history/

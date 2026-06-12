@@ -1,0 +1,9 @@
+{
+	"name": "userAuth",
+	"version": "1.0.0",
+	"description": "微信登录与用户资料",
+	"main": "index.js",
+	"dependencies": {
+		"cat-auth": "file:../common/cat-auth"
+	}
+}

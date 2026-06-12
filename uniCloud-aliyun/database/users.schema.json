@@ -1,0 +1,59 @@
+{
+	"bsonType": "object",
+	"required": ["openid"],
+	"permission": {
+		"read": false,
+		"create": false,
+		"update": false,
+		"delete": false
+	},
+	"properties": {
+		"_id": {
+			"description": "用户ID，作为各业务表的 user_id"
+		},
+		"openid": {
+			"bsonType": "string",
+			"description": "微信 openid"
+		},
+		"unionid": {
+			"bsonType": "string",
+			"description": "微信 unionid"
+		},
+		"nickname": {
+			"bsonType": "string",
+			"description": "昵称"
+		},
+		"avatar": {
+			"bsonType": "string",
+			"description": "头像 URL"
+		},
+		"level": {
+			"bsonType": "int",
+			"description": "用户等级"
+		},
+		"level_name": {
+			"bsonType": "string",
+			"description": "等级名称"
+		},
+		"transaction_count": {
+			"bsonType": "int",
+			"description": "记账笔数"
+		},
+		"token": {
+			"bsonType": "string",
+			"description": "登录令牌"
+		},
+		"created_at": {
+			"bsonType": "timestamp",
+			"description": "注册时间"
+		},
+		"last_login": {
+			"bsonType": "timestamp",
+			"description": "最后登录时间"
+		},
+		"updated_at": {
+			"bsonType": "timestamp",
+			"description": "更新时间"
+		}
+	}
+}

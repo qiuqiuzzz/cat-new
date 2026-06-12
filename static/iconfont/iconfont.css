@@ -1,0 +1,36 @@
+/* 阿里巴巴图标库 - TabBar 图标 */
+/* 使用 Unicode 字符作为图标 */
+
+.iconfont-tabbar {
+  font-family: "iconfont-tabbar";
+  font-size: 48rpx;
+  font-style: normal;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: inline-block;
+}
+
+/* 首页图标 - 房子 */
+.icon-home:before {
+  content: "⌂";
+  font-weight: normal;
+}
+
+/* 机器人/助手图标 */
+.icon-robot:before {
+  content: "⚙";
+  font-weight: normal;
+}
+
+/* 统计图表图标 */
+.icon-chart:before {
+  content: "☰";
+  font-weight: normal;
+}
+
+/* 用户/个人中心图标 */
+.icon-user:before {
+  content: "◉";
+  font-weight: normal;
+}

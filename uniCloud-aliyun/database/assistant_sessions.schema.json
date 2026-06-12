@@ -1,0 +1,43 @@
+{
+	"bsonType": "object",
+	"required": ["session_id", "user_id"],
+	"permission": {
+		"read": true,
+		"create": true,
+		"update": true,
+		"delete": true
+	},
+	"properties": {
+		"_id": {
+			"description": "记录ID"
+		},
+		"session_id": {
+			"bsonType": "string",
+			"description": "会话ID"
+		},
+		"user_id": {
+			"bsonType": "string",
+			"description": "用户ID"
+		},
+		"messages": {
+			"bsonType": "array",
+			"description": "对话历史"
+		},
+		"pending_bills": {
+			"bsonType": "array",
+			"description": "待确认账单"
+		},
+		"saved_bills": {
+			"bsonType": "array",
+			"description": "本会话已保存账单，供修改/删除时关联 transaction_id"
+		},
+		"created_at": {
+			"bsonType": "timestamp",
+			"description": "创建时间"
+		},
+		"updated_at": {
+			"bsonType": "timestamp",
+			"description": "更新时间"
+		}
+	}
+}

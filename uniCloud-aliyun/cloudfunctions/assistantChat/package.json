@@ -1,0 +1,12 @@
+{
+  "name": "assistantChat",
+  "version": "1.0.0",
+  "description": "猫助手 AI 对话 - LangChain + DeepSeek",
+  "main": "index.js",
+  "dependencies": {
+    "@langchain/core": "^0.3.26",
+    "@langchain/openai": "^0.3.14",
+    "cat-auth": "file:../common/cat-auth",
+    "content-security": "file:../common/content-security"
+  }
+}

@@ -1,0 +1,60 @@
+{
+	"bsonType": "object",
+	"required": ["user_id", "type", "amount", "category", "title", "date"],
+	"permission": {
+		"read": true,
+		"create": true,
+		"update": true,
+		"delete": true
+	},
+	"properties": {
+		"_id": {
+			"description": "记录ID"
+		},
+		"user_id": {
+			"bsonType": "string",
+			"description": "用户ID"
+		},
+		"type": {
+			"bsonType": "string",
+			"enum": ["expense", "income"],
+			"description": "交易类型"
+		},
+		"amount": {
+			"bsonType": "number",
+			"description": "金额"
+		},
+		"category": {
+			"bsonType": "string",
+			"description": "分类"
+		},
+		"title": {
+			"bsonType": "string",
+			"description": "标题"
+		},
+		"description": {
+			"bsonType": "string",
+			"description": "备注"
+		},
+		"date": {
+			"bsonType": "timestamp",
+			"description": "交易日期"
+		},
+		"created_at": {
+			"bsonType": "timestamp",
+			"description": "创建时间"
+		},
+		"updated_at": {
+			"bsonType": "timestamp",
+			"description": "更新时间"
+		},
+		"is_deleted": {
+			"bsonType": "bool",
+			"description": "是否逻辑删除"
+		},
+		"deleted_at": {
+			"bsonType": "timestamp",
+			"description": "逻辑删除时间"
+		}
+	}
+}

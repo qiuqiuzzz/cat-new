@@ -1,0 +1,6 @@
+{
+	"name": "cat-auth",
+	"version": "1.0.0",
+	"description": "用户身份解析",
+	"main": "index.js"
+}
